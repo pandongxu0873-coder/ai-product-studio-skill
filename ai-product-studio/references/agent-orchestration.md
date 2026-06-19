@@ -15,7 +15,8 @@ Start here before choosing an execution mode.
 3. Choose **Native Subagent Mode** when any native split is available and the work is larger than a tiny Level 1-2 edit.
 4. Choose **Sequential Role Fallback** only when native splitting is unavailable, native splitting fails, or the user explicitly asks to stay in one thread.
 5. If fallback is used, record the concrete reason. "Faster", "simpler", or "I can do it myself" are not valid fallback reasons.
-6. Do not treat local-file conflict risk as a sufficient fallback reason. Use the Single Writer Rule instead.
+6. Do not require an explicit user request to choose Native Subagent Mode. "The user did not explicitly ask for subagents" is not a valid fallback reason.
+7. Do not treat local-file conflict risk as a sufficient fallback reason. Use the Single Writer Rule instead.
 
 ## Execution Modes
 

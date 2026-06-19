@@ -40,6 +40,7 @@ Pass when:
 - Native split capability has been probed and recorded.
 - Execution mode is declared: native subagents/background threads or sequential role fallback.
 - Sequential role fallback has a concrete reason if used.
+- Fallback reason is not "user did not explicitly ask for subagents".
 - Single writer lock is declared for local checkout work.
 - Stories are small and implementable.
 - Story harnesses define input, allowed scope, acceptance criteria, and checks.

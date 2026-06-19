@@ -12,6 +12,7 @@ It is designed for founders, PMs, and product engineers who want an AI agent to 
 - Creates project harness artifacts such as `AGENTS.md`, `specs/`, `stories/`, `acceptance/`, and `reports/`.
 - Adds an agent orchestration layer for Product Manager, UX Designer, Architect, Implementer, Reviewer, Fixer, Design QA, UAT Tester, and Acceptance Owner.
 - Separates implementation, review, design QA, UAT, and acceptance evidence so the implementer cannot self-approve final acceptance.
+- Defaults to native subagent splitting for non-trivial Build Mode work; users do not need to explicitly ask for it.
 - Uses a single writer rule so native subagents can split review and UAT without multiple agents editing the same checkout at once.
 - Produces an acceptance package instead of a vague "done" message.
 

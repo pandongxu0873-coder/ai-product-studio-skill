@@ -113,7 +113,7 @@ Before substantial implementation, create an agent map and story harness:
 
 Use `assets/agent-map.template.md`, `assets/story-harness.template.md`, `assets/subagent-prompt.template.md`, and `assets/agent-run.template.md` when creating durable artifacts.
 
-Native subagent mode is the default target for Build Mode. First probe available tools for subagents, background threads, task spawning, or Codex thread creation. If any native split is available and the task is larger than a tiny Level 1-2 edit, use it. Native split does not mean parallel file edits: keep a single writer lock, let review/design/UAT roles run read-only, and serialize write phases unless separate worktrees or branches are available. Use sequential role fallback only when native splitting is unavailable, fails, or the user explicitly asks to stay in one thread. Record the probe result and fallback reason in `reports/agent-run.md`.
+Native subagent mode is the default target for Build Mode. It does not require the user to explicitly ask for subagents. First probe available tools for subagents, background threads, task spawning, or Codex thread creation. If any native split is available and the task is larger than a tiny Level 1-2 edit, use it. Native split does not mean parallel file edits: keep a single writer lock, let review/design/UAT roles run read-only, and serialize write phases unless separate worktrees or branches are available. Use sequential role fallback only when native splitting is unavailable, fails, or the user explicitly asks to stay in one thread. Record the probe result and fallback reason in `reports/agent-run.md`.
 
 ### 5. Implementation Loop
 
@@ -212,6 +212,8 @@ Agent 执行记录:
 - Do not begin full engineering before a product promise and MVP scope exist.
 - Do not let UI exploration endlessly reset product structure.
 - Do not let the implementer self-approve final acceptance.
+- Do not require the user to explicitly ask for subagents before using Native Subagent Mode.
+- Do not use "the user did not explicitly request subagents" as a fallback reason.
 - Do not select Sequential Role Fallback before probing for native subagent/thread/task tools.
 - Do not use possible frontend file conflicts as a blanket fallback reason; use a single writer lock or separate worktrees/branches.
 - Do not skip `agents/`, story harnesses, native split probe, or `reports/agent-run.md` for Build Mode unless the task is a tiny Level 1-2 edit.

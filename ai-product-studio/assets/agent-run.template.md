@@ -16,6 +16,7 @@
 - Native split result:
 - Fallback used: Yes / No
 - Fallback reason:
+- User explicitly requested single-thread execution: Yes / No
 
 ## Write Lock
 
