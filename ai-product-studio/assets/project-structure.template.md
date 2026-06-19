@@ -1,0 +1,31 @@
+# Suggested Project Harness Structure
+
+```text
+AGENTS.md
+PRODUCT_PRD.md
+PRODUCT_STATUS.md
+design/
+  brief.md
+  directions/
+  locked-decisions.md
+  motion.md
+specs/
+  product.md
+  ux.md
+  architecture.md
+stories/
+  001-*.md
+acceptance/
+  uat-checklist.md
+  ui-checklist.md
+harnesses/
+  story-*.md
+scripts/
+  check-*.js
+reports/
+  acceptance-package.md
+  design-qa.md
+experiments/
+metrics/
+retros/
+```
