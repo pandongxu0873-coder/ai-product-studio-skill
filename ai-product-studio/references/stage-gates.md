@@ -37,13 +37,16 @@ Pass when:
 
 - Project map/rules exist.
 - Required agent roles are written under `agents/` or listed in the run plan.
+- Native split capability has been probed and recorded.
 - Execution mode is declared: native subagents/background threads or sequential role fallback.
+- Sequential role fallback has a concrete reason if used.
+- Single writer lock is declared for local checkout work.
 - Stories are small and implementable.
 - Story harnesses define input, allowed scope, acceptance criteria, and checks.
 - Verification commands are known or defined.
 - Review, design QA, UAT, and acceptance ownership are separate from implementation.
 
-Do not continue to Build Mode if the implementer is also the only reviewer or final judge.
+Do not continue to Build Mode if native splitting is available but ignored, if file conflict risk is used instead of a single writer lock, or if the implementer is also the only reviewer or final judge.
 
 ## Gate 4: Implementation Review Evidence
 

@@ -111,23 +111,26 @@ Before substantial implementation, create an agent map and story harness:
 - UAT Tester: run the core user path and acceptance checks
 - Acceptance Owner: assemble evidence and final recommendation
 
-Use `assets/agent-map.template.md`, `assets/story-harness.template.md`, and `assets/agent-run.template.md` when creating durable artifacts.
+Use `assets/agent-map.template.md`, `assets/story-harness.template.md`, `assets/subagent-prompt.template.md`, and `assets/agent-run.template.md` when creating durable artifacts.
 
-If the environment can spawn subagents or background threads, use them. If it cannot, run the same roles sequentially in one thread with explicit role headers and saved artifacts. In both modes, the implementer must not be the final judge.
+Native subagent mode is the default target for Build Mode. First probe available tools for subagents, background threads, task spawning, or Codex thread creation. If any native split is available and the task is larger than a tiny Level 1-2 edit, use it. Native split does not mean parallel file edits: keep a single writer lock, let review/design/UAT roles run read-only, and serialize write phases unless separate worktrees or branches are available. Use sequential role fallback only when native splitting is unavailable, fails, or the user explicitly asks to stay in one thread. Record the probe result and fallback reason in `reports/agent-run.md`.
 
 ### 5. Implementation Loop
 
 Use Superpowers/Harness logic:
 
 1. Orchestrator writes or updates `agents/`, `harnesses/story-*.md`, and `reports/agent-run.md`.
-2. Implementer builds one story from a story harness.
-3. Reviewer checks spec compliance, code quality, and regression risk.
-4. Fixer resolves important findings.
-5. Reviewer verifies fixes.
-6. Design QA checks screenshots and interaction quality for UI work.
-7. UAT Tester checks the user path against acceptance criteria.
-8. Acceptance Owner assembles evidence and recommends pass, revise, or stop.
-9. Continue until acceptance criteria pass or a blocker requires user decision.
+2. Orchestrator probes for native split capability and records the result.
+3. In Native Subagent Mode, spawn separate agents/threads for at least Implementer and Reviewer. Add Design QA and UAT Tester as separate agents/threads for UI or core-flow work. Keep only one write-capable role active on the local checkout at a time.
+4. In Sequential Role Fallback, run the same roles sequentially with explicit role headings and a written fallback reason.
+5. Implementer builds one story from a story harness.
+6. Reviewer checks spec compliance, code quality, and regression risk.
+7. Fixer resolves important findings.
+8. Reviewer verifies fixes.
+9. Design QA checks screenshots and interaction quality for UI work.
+10. UAT Tester checks the user path against acceptance criteria.
+11. Acceptance Owner assembles evidence and recommends pass, revise, or stop.
+12. Continue until acceptance criteria pass or a blocker requires user decision.
 
 The implementer must not be the final judge of its own work. Do not let the same role both implement the work and approve the final verdict.
 
@@ -209,6 +212,8 @@ Agent 执行记录:
 - Do not begin full engineering before a product promise and MVP scope exist.
 - Do not let UI exploration endlessly reset product structure.
 - Do not let the implementer self-approve final acceptance.
-- Do not skip `agents/`, story harnesses, or `reports/agent-run.md` for Build Mode unless the task is a tiny Level 1-2 edit.
+- Do not select Sequential Role Fallback before probing for native subagent/thread/task tools.
+- Do not use possible frontend file conflicts as a blanket fallback reason; use a single writer lock or separate worktrees/branches.
+- Do not skip `agents/`, story harnesses, native split probe, or `reports/agent-run.md` for Build Mode unless the task is a tiny Level 1-2 edit.
 - Do not hide failed checks behind optimistic summaries.
 - Do not require the user to micromanage implementation details.

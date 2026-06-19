@@ -7,6 +7,23 @@
 - Current story:
 - Overall status: Not started / In progress / Pass / Revise / Blocked
 
+## Capability Probe
+
+- Subagent tools found:
+- Background/thread tools found:
+- Task delegation tools found:
+- Native split attempted: Yes / No
+- Native split result:
+- Fallback used: Yes / No
+- Fallback reason:
+
+## Write Lock
+
+- Local checkout write mode: Single writer / Separate worktrees / Read-only review
+- Current write-capable role:
+- Locked files/modules:
+- Read-only roles:
+
 ## Role Assignments
 
 | Role | Agent/thread | Status | Output |

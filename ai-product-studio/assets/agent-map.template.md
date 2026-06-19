@@ -5,6 +5,12 @@
 - Mode: Native Subagent Mode / Sequential Role Fallback
 - Reason:
 - Orchestrator:
+- Native split tools checked:
+- Fallback allowed: Yes / No
+- Fallback reason, if any:
+- Single writer lock:
+- Write-capable role:
+- Read-only roles:
 
 ## Role Contracts
 

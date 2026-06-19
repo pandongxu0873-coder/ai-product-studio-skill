@@ -21,6 +21,13 @@
 
 -
 
+## Write Policy
+
+- Write-capable role:
+- Read-only roles:
+- Locked files/modules:
+- Separate worktree or branch required: Yes / No
+
 ## Implementer Task
 
 -

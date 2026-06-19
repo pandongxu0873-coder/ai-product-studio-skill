@@ -12,6 +12,7 @@ It is designed for founders, PMs, and product engineers who want an AI agent to 
 - Creates project harness artifacts such as `AGENTS.md`, `specs/`, `stories/`, `acceptance/`, and `reports/`.
 - Adds an agent orchestration layer for Product Manager, UX Designer, Architect, Implementer, Reviewer, Fixer, Design QA, UAT Tester, and Acceptance Owner.
 - Separates implementation, review, design QA, UAT, and acceptance evidence so the implementer cannot self-approve final acceptance.
+- Uses a single writer rule so native subagents can split review and UAT without multiple agents editing the same checkout at once.
 - Produces an acceptance package instead of a vague "done" message.
 
 ## Repository Structure
@@ -27,6 +28,7 @@ ai-product-studio/
     acceptance-package.template.md
     project-structure.template.md
     story-harness.template.md
+    subagent-prompt.template.md
   references/
     agent-orchestration.md
     stage-gates.md
@@ -66,7 +68,7 @@ Use $ai-product-studio. This project is halfway built. Add a product harness wit
 2. Define the first demo moment and riskiest assumption.
 3. Generate or lock a UI/UX direction.
 4. Write PRD, UX, architecture, stories, and acceptance criteria.
-5. Create an agent map and story harnesses.
+5. Create an agent map, run a native split capability probe, and write story harnesses.
 6. Run a harnessed implementation loop with independent review.
 7. Validate with build, tests, flow checks, screenshots, and known issues.
 8. Hand off an acceptance package.
