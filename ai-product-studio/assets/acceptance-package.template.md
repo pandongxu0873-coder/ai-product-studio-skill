@@ -17,6 +17,25 @@
 - Locked decisions:
 - Motion/interaction principles:
 
+## Agent Execution
+
+- Execution mode: Native Subagent Mode / Sequential Role Fallback
+- Agent map:
+- Story harnesses:
+- Agent run log:
+
+### Role Verdicts
+
+- Product Manager:
+- UX Designer:
+- Architect:
+- Implementer:
+- Reviewer:
+- Fixer:
+- Design QA:
+- UAT Tester:
+- Acceptance Owner:
+
 ## Core User Path
 
 1. 

@@ -31,16 +31,31 @@ Pass when:
 - Non-goals are written.
 - Acceptance criteria exist.
 
-## Gate 3: Engineering Harness
+## Gate 3: Agent Orchestration Harness
 
 Pass when:
 
 - Project map/rules exist.
+- Required agent roles are written under `agents/` or listed in the run plan.
+- Execution mode is declared: native subagents/background threads or sequential role fallback.
 - Stories are small and implementable.
+- Story harnesses define input, allowed scope, acceptance criteria, and checks.
 - Verification commands are known or defined.
-- Review is separate from implementation.
+- Review, design QA, UAT, and acceptance ownership are separate from implementation.
 
-## Gate 4: UAT Evidence
+Do not continue to Build Mode if the implementer is also the only reviewer or final judge.
+
+## Gate 4: Implementation Review Evidence
+
+Pass when:
+
+- Implementer reports changed files and behavior.
+- Reviewer checks the diff against specs and acceptance criteria.
+- Important findings have either been fixed or explicitly accepted as known issues.
+- Fix verification is performed by reviewer, not implementer.
+- `reports/agent-run.md` records role outputs and statuses.
+
+## Gate 5: UAT Evidence
 
 Pass when:
 
@@ -49,7 +64,7 @@ Pass when:
 - Build/test/check commands have evidence.
 - Known issues are listed honestly.
 
-## Gate 5: Founder Acceptance
+## Gate 6: Founder Acceptance
 
 Pass when the user can answer yes to at least one:
 

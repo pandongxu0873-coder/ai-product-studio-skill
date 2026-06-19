@@ -1,6 +1,6 @@
 ---
 name: ai-product-studio
-description: End-to-end AI product workflow for taking vague ideas, spare token budget, or a concrete product concept through discovery, product hypothesis, UI/UX directions, PRD/story breakdown, harnessed implementation, UAT, deployment preview, acceptance package, and post-MVP retro. Use when the user wants an automated product build loop, a "go work while I am away" product workflow, or to combine Product Discovery Lab, Cheat on Product, Product Design Harness, BMAD-style planning, and Superpowers/Harness-style engineering.
+description: End-to-end AI product workflow for taking vague ideas, spare token budget, or a concrete product concept through discovery, product hypothesis, UI/UX directions, PRD/story breakdown, agent orchestration, harnessed implementation, independent review, UAT, deployment preview, acceptance package, and post-MVP retro. Use when the user wants an automated product build loop, a "go work while I am away" product workflow, subagent-style product execution, or to combine Product Discovery Lab, Cheat on Product, Product Design Harness, BMAD-style planning, and Superpowers/Harness-style engineering.
 ---
 
 # AI Product Studio
@@ -14,6 +14,8 @@ The user is the product owner. AI does the exploration, drafting, implementation
 - Which direction to pursue
 - Whether a structural product change is allowed
 - Whether the acceptance package passes
+
+Separate execution from judgment. The implementer can report what changed, but cannot declare final acceptance for its own work.
 
 ## Modes
 
@@ -84,26 +86,50 @@ Keep stories small enough for an agent to implement and review.
 Create or update the project harness:
 
 - `AGENTS.md` for project map and rules
+- `agents/` for role-specific agent contracts
 - `specs/` for product, UX, architecture
 - `stories/` for implementable work
 - `acceptance/` for UAT and UI checks
+- `harnesses/` for story execution packets
 - `scripts/check-*` for repeatable verification
 - `reports/` for acceptance evidence
 
 Use `references/stage-gates.md` for required gates.
+Use `references/agent-orchestration.md` before Build Mode or any multi-step implementation.
+
+### 4.5. Agent Orchestration
+
+Before substantial implementation, create an agent map and story harness:
+
+- Product Manager: product promise, scope, stop conditions
+- UX Designer: flow, interaction quality, UI direction
+- Architect: boundaries, data model, provider abstractions, risk
+- Implementer: build one story
+- Reviewer: check code, spec compliance, and regressions
+- Fixer: resolve reviewer findings
+- Design QA: review screenshots and interaction quality
+- UAT Tester: run the core user path and acceptance checks
+- Acceptance Owner: assemble evidence and final recommendation
+
+Use `assets/agent-map.template.md`, `assets/story-harness.template.md`, and `assets/agent-run.template.md` when creating durable artifacts.
+
+If the environment can spawn subagents or background threads, use them. If it cannot, run the same roles sequentially in one thread with explicit role headers and saved artifacts. In both modes, the implementer must not be the final judge.
 
 ### 5. Implementation Loop
 
 Use Superpowers/Harness logic:
 
-1. Implementer agent builds one story.
-2. Reviewer agent checks spec compliance and code quality.
-3. Fixer agent resolves important findings.
-4. Design QA checks screenshots and interaction quality.
-5. UAT checks the user path.
-6. Continue until acceptance criteria pass or a blocker requires user decision.
+1. Orchestrator writes or updates `agents/`, `harnesses/story-*.md`, and `reports/agent-run.md`.
+2. Implementer builds one story from a story harness.
+3. Reviewer checks spec compliance, code quality, and regression risk.
+4. Fixer resolves important findings.
+5. Reviewer verifies fixes.
+6. Design QA checks screenshots and interaction quality for UI work.
+7. UAT Tester checks the user path against acceptance criteria.
+8. Acceptance Owner assembles evidence and recommends pass, revise, or stop.
+9. Continue until acceptance criteria pass or a blocker requires user decision.
 
-The implementer must not be the final judge of its own work.
+The implementer must not be the final judge of its own work. Do not let the same role both implement the work and approve the final verdict.
 
 ### 6. UAT And Deployment Preview
 
@@ -124,6 +150,7 @@ Use `assets/acceptance-package.template.md` for the final handoff. It must inclu
 
 - Product goal
 - Selected design direction
+- Agent execution mode and role outputs
 - Core user path
 - What shipped
 - Evidence: commands, screenshots, preview URL
@@ -159,6 +186,7 @@ For planning:
 推荐路径:
 需要你确认的点:
 AI 可以自动完成的部分:
+Agent 编排方式:
 验收包会包含:
 ```
 
@@ -167,6 +195,7 @@ For completion:
 ```text
 结论:
 预览地址:
+Agent 执行记录:
 通过的检查:
 截图/证据:
 已知问题:
@@ -179,5 +208,7 @@ For completion:
 - Do not treat AI-generated preference as market proof.
 - Do not begin full engineering before a product promise and MVP scope exist.
 - Do not let UI exploration endlessly reset product structure.
+- Do not let the implementer self-approve final acceptance.
+- Do not skip `agents/`, story harnesses, or `reports/agent-run.md` for Build Mode unless the task is a tiny Level 1-2 edit.
 - Do not hide failed checks behind optimistic summaries.
 - Do not require the user to micromanage implementation details.

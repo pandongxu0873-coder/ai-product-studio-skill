@@ -4,6 +4,16 @@
 AGENTS.md
 PRODUCT_PRD.md
 PRODUCT_STATUS.md
+agents/
+  product-manager.md
+  ux-designer.md
+  architect.md
+  implementer.md
+  reviewer.md
+  fixer.md
+  design-qa.md
+  uat-tester.md
+  acceptance-owner.md
 design/
   brief.md
   directions/
@@ -19,10 +29,11 @@ acceptance/
   uat-checklist.md
   ui-checklist.md
 harnesses/
-  story-*.md
+  story-001.md
 scripts/
   check-*.js
 reports/
+  agent-run.md
   acceptance-package.md
   design-qa.md
 experiments/

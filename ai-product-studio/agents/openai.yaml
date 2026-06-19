@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Product Studio"
-  short_description: "Run the end-to-end AI product build loop"
-  default_prompt: "Use $ai-product-studio to turn this product idea into discovery, design directions, MVP build, UAT, and an acceptance package."
+  short_description: "Run product discovery, design, agent build loops, UAT, and acceptance"
+  default_prompt: "Use $ai-product-studio to turn this product idea into discovery, design directions, agent-orchestrated MVP build, independent review, UAT, and an acceptance package."
